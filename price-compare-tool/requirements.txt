@@ -1,0 +1,9 @@
+# 电商价格采集对比工具依赖
+requests>=2.31.0          # HTTP 抓取
+beautifulsoup4>=4.12.0    # HTML 解析
+lxml>=4.9.0               # BS4 高性能解析后端
+pandas>=2.0.0             # 数据清洗 / 去重 / 排序
+matplotlib>=3.7.0         # 价格趋势 / 对比图表
+fastapi>=0.110.0          # 演示网页后端
+uvicorn[standard]>=0.27  # ASGI 服务器
+jinja2>=3.1.0             # HTML 报告模板

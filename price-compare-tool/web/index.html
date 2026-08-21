@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>电商商品价格采集对比工具</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>电商价格采集对比</h1>
+      <span class="brand-sub">京东 · 淘宝 · 拼多多</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="link" href="https://github.com" target="_blank" rel="noopener" title="项目文档">文档</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 搜索区 -->
+    <section class="search-card">
+      <form id="search-form" class="search-form">
+        <input id="keyword" name="keyword" type="search" autocomplete="off"
+               placeholder="输入关键词,如:机械键盘 / 蓝牙耳机 / 充电宝" required />
+        <fieldset class="platform-picker" legend="平台">
+          <label class="chip"><input type="checkbox" value="jd" checked /><span class="chip-jd">京东</span></label>
+          <label class="chip"><input type="checkbox" value="taobao" checked /><span class="chip-taobao">淘宝</span></label>
+          <label class="chip"><input type="checkbox" value="pdd" checked /><span class="chip-pdd">拼多多</span></label>
+        </fieldset>
+        <label class="limit-picker">
+          每平台
+          <input id="limit" type="number" min="1" max="50" value="10" />
+          条
+        </label>
+        <label class="demo-toggle">
+          <input id="demo-only" type="checkbox" checked />
+          <span>演示数据(不触发真实抓取)</span>
+        </label>
+        <button id="run-btn" type="submit" class="btn-primary">现场运行</button>
+      </form>
+      <div id="status" class="status" hidden></div>
+    </section>
+
+    <!-- 概览卡片 -->
+    <section id="summary" class="summary" hidden>
+      <div class="metric"><div class="metric-num" id="m-total">0</div><div class="metric-label">商品总数</div></div>
+      <div class="metric"><div class="metric-num" id="m-min">¥0</div><div class="metric-label">最低价</div></div>
+      <div class="metric"><div class="metric-num" id="m-max">¥0</div><div class="metric-label">最高价</div></div>
+      <div class="metric"><div class="metric-num" id="m-median">¥0</div><div class="metric-label">价格中位数</div></div>
+      <div class="metric"><div class="metric-num" id="m-elapsed">0s</div><div class="metric-label">耗时</div></div>
+    </section>
+
+    <!-- 数据来源徽标 -->
+    <section id="sources" class="sources" hidden></section>
+
+    <!-- 图表区 -->
+    <section class="charts">
+      <div class="chart-card">
+        <h3>各平台价格对比</h3>
+        <canvas id="chart-platform" width="700" height="280"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>价格分布直方图</h3>
+        <canvas id="chart-distribution" width="700" height="280"></canvas>
+      </div>
+    </section>
+
+    <!-- 平台横向对比 -->
+    <section class="block">
+      <h2 class="block-title">平台横向对比</h2>
+      <div class="table-wrap">
+        <table class="data-table" id="comparison-table">
+          <thead>
+            <tr>
+              <th>平台</th><th>商品数</th><th>最低价</th><th>平均价</th><th>中位价</th>
+              <th>最高价</th><th>总销量</th><th>店铺均分</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 商品详情 -->
+    <section class="block">
+      <h2 class="block-title">商品详情 <span class="block-hint">(按价格升序)</span></h2>
+      <div class="table-wrap">
+        <table class="data-table" id="products-table">
+          <thead>
+            <tr>
+              <th>#</th><th>平台</th><th>商品标题</th><th>价格</th><th>销量</th>
+              <th>店铺</th><th>评分</th><th>性价比</th><th>推荐</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 推荐栏 -->
+    <section class="block">
+      <h2 class="block-title">性价比推荐 <span class="block-hint">(Top 5)</span></h2>
+      <div id="recommend-list" class="recommend-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>电商商品价格自动化采集与对比工具 v1.0.0 · 默认演示数据(真实抓取失败自动降级)</p>
+      <p>真实环境请配置登录 Cookie / 开放平台 API,并遵循各平台 robots.txt 与服务条款。</p>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
